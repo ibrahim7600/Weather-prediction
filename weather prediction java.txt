@@ -1,0 +1,90 @@
+import java.util.Scanner;
+
+class ClimatePredictor {
+
+    public String predictClimate(double temperature) {
+
+        if (temperature <= 0) {
+            return "Freezing Climate ";
+        }
+        else if (temperature > 0 && temperature <= 10) {
+            return "Very Cold Climate ";
+        }
+        else if (temperature > 10 && temperature <= 20) {
+            return "Cold Climate ";
+        }
+        else if (temperature > 20 && temperature <= 30) {
+            return "Pleasant Climate ";
+        }
+        else if (temperature > 30 && temperature <= 35) {
+            return "Warm Climate ";
+        }
+        else if (temperature > 35 && temperature <= 40) {
+            return "Hot Climate ";
+        }
+        else {
+            return "Extreme Heat Climate ";
+        }
+    }
+}
+
+public class WeatherPredictionSystem {
+
+    public static void displayMenu() {
+        System.out.println("\n WEATHER CLIMATE PREDICTION SYSTEM ");
+        System.out.println("1. Predict Climate");
+        System.out.println("2. Climate Information");
+        System.out.println("3. Exit");
+        System.out.print("Choose an option: ");
+    }
+
+    public static void showClimateInfo() {
+        System.out.println("\nClimate Temperature Ranges:");
+        System.out.println("<= 0°C       : Freezing");
+        System.out.println("1°C - 10°C   : Very Cold");
+        System.out.println("11°C - 20°C  : Cold");
+        System.out.println("21°C - 30°C  : Pleasant");
+        System.out.println("31°C - 35°C  : Warm");
+        System.out.println("36°C - 40°C  : Hot");
+        System.out.println("> 40°C       : Extreme Heat");
+    }
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+        ClimatePredictor predictor = new ClimatePredictor();
+
+        int choice;
+
+        do {
+            displayMenu();
+            choice = scanner.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("\nEnter Temperature (°C): ");
+                    double temp = scanner.nextDouble();
+
+                    String climate = predictor.predictClimate(temp);
+
+                    System.out.println("Predicted Climate: " + climate);
+                    break;
+
+                case 2:
+                    showClimateInfo();
+                    break;
+
+                case 3:
+                    System.out.println("Exiting Weather Prediction System...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice! Please try again.");
+            }
+
+        } while (choice != 3);
+
+        scanner.close();
+    }
+}
